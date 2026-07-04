@@ -1,127 +1,219 @@
 # ASCII Art Web
 
-A web application written in Go that converts user input into ASCII art using different banner styles. It improves the user interface of the ASCII Art Web project by adding responsive CSS styling while preserving the original business logic.
+A web-based ASCII Art generator written in **Go** that transforms user input into ASCII art using different banner styles. The project progressively evolves from a simple web application into a fully styled and Dockerized application.
 
 ---
 
-## Features
+# Overview
 
-* Convert text to ASCII art
-* Supports multiple banner styles:
+This project is part of the **Learn2Earn** software engineering curriculum and demonstrates the development of a complete web application through multiple stages.
+
+The application allows users to:
+
+* Enter text through a web interface.
+* Select an ASCII art banner.
+* Generate ASCII art instantly.
+* View the generated output in the browser.
+* Run the application inside a Docker container.
+
+---
+
+# Project Evolution
+
+This repository combines three Learn2Earn projects into a single application.
+
+## 1. ASCII Art Web
+
+Implemented:
+
+* HTTP server in Go
+* HTML templates
+* Form handling
+* ASCII art generation
+* Static file serving
+* Error handling
+
+---
+
+## 2. Stylize
+
+Added:
+
+* Responsive user interface
+* CSS styling
+* Improved page layout
+* Better user experience
+
+---
+
+## 3. Dockerize
+
+Added:
+
+* Docker support
+* Optimized Dockerfile
+* Docker layer caching
+* Multi-stage Docker build
+* Lightweight Alpine production image
+
+---
+
+# Features
+
+* Generate ASCII art from user input.
+* Support multiple banner styles:
 
   * Standard
   * Shadow
   * Thinkertoy
-* Web-based user interface
-* Input validation
-* HTTP error handling
-* Clean separation between handlers and business logic
-* CSS styling
-
+* Responsive web interface.
+* Styled user experience.
+* Dockerized deployment.
+* Multi-stage production build.
 
 ---
 
-## Project Structure
+# Project Structure
 
-```
-ascii-art-web-stylize/
-│
+```text
+.
 ├── banner/
-├── handler/
+│   ├── standard.txt
+│   ├── shadow.txt
+│   └── thinkertoy.txt
+│
+├── handlers/
+│
 ├── logic/
+│
 ├── static/
 │   └── css/
+│
 ├── templates/
-├── main.go
+│
+├── Dockerfile
 ├── go.mod
+├── go.sum
+├── main.go
 └── README.md
 ```
 
-## Requirements
+---
 
-- Go 1.22 or later
-- Git
+# Technologies
 
+* Go
+* HTML5
+* CSS3
+* Docker
 
-## Installation
+---
 
-Clone the repository
+# Getting Started
+
+## Clone the Repository
 
 ```bash
 git clone <repository-url>
-```
-
-Enter the project directory
-
-```bash
 cd ascii-art-web
 ```
 
-Run the application
+---
+
+## Run Locally
 
 ```bash
 go run .
 ```
 
-## Usage
+Open your browser:
 
-1. Open your browser.
-
-2. Visit
-
+```text
 http://localhost:8080
-
-3. Enter text.
-
-4. Select a banner.
-
-5. Click Submit.
-
-6. View the generated ASCII art.
-
-
-## Example
-
-Input
-
-```
-Hello
 ```
 
-Banner
+---
 
-```
-standard
-```
+# Run with Docker
 
-Output
+## Build the Image
 
-```
- _   _
-| | | |
-| |_| |
-...
+```bash
+docker build -t ascii-art-web .
 ```
 
-## Error Handling
+## Start the Container
 
-The application returns appropriate HTTP status codes for:
+```bash
+docker run -p 8080:8080 ascii-art-web
+```
 
-- Empty input
-- Invalid banner
-- Unsupported HTTP methods
-- Invalid routes
-- Non-ASCII characters
-- Internal server errors
+Visit:
 
-## Technologies
+```text
+http://localhost:8080
+```
 
-- Go
-- HTML
-- CSS
-- net/http
+---
 
+# Docker Architecture
 
-## Author
+The project uses a **multi-stage Docker build**.
 
-Emmanuel Okonkwo
+### Builder Stage
+
+Responsible for:
+
+* Downloading dependencies
+* Compiling the Go application
+* Producing the executable
+
+### Runtime Stage
+
+Uses a lightweight Alpine Linux image and contains only:
+
+* Application executable
+* Templates
+* Banner files
+* Static assets
+
+This significantly reduces the size of the production image.
+
+---
+
+# Learning Outcomes
+
+Through this project I learned:
+
+* HTTP servers in Go
+* Routing and request handling
+* HTML templates
+* Static file serving
+* CSS styling
+* Responsive layouts
+* Docker fundamentals
+* Docker images and containers
+* Docker layer caching
+* Build time vs. runtime
+* Multi-stage Docker builds
+* Production image optimization
+
+---
+
+# Future Improvements
+
+* Export generated ASCII art as downloadable files.
+* User authentication.
+* Session management.
+* Additional export formats.
+* Improved UI and accessibility.
+
+---
+
+# Author
+
+**Emmy**
+
+Software Engineering Apprentice
+
+Learn2Earn (01 Edu)
