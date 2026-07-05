@@ -10,6 +10,7 @@ import (
 func main() {
 	http.HandleFunc("/", handler.HomeHandler)
 	http.HandleFunc("/ascii-art", handler.AsciiHandler)
+	http.HandleFunc("/export", handler.ExportHandler)
 	http.Handle(
 		"/static/",
 		http.StripPrefix(
