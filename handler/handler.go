@@ -1,13 +1,18 @@
 package handler
 
 import (
-	"ascii-art-web/logic"
 	"fmt"
 	"html/template"
 	"log"
 	"net/http"
 	"strconv"
 )
+
+type PageData struct {
+	Result string
+	Text   string
+	Banner string
+}
 
 var ts = template.Must(template.ParseFiles("templates/index.html"))
 
@@ -45,33 +50,17 @@ func AsciiHandler(w http.ResponseWriter, r *http.Request) {
 	text := r.FormValue("text")
 	banner := r.FormValue("banner")
 
-	if text == "" {
-		log.Print("Empty Banner")
-		http.Error(w, "Input a string .", http.StatusBadRequest)
-		return
-	}
-
-	if banner == "" {
-		log.Print("Empty banner")
-		http.Error(w, "Select a banner", http.StatusBadRequest)
-		return
-	}
-
-	if banner != "standard" && banner != "shadow" && banner != "thinkertoy" {
-		log.Print("Empty banner")
-		http.Error(w, "Wrong banner", http.StatusBadRequest)
-		return
-	}
-
-	bannerPath := "banner/" + banner + ".txt"
-	log.Println(bannerPath)
-	data, err := logic.Generate(text, bannerPath)
+	generate, err := prepareASCII(text, banner)
 	if err != nil {
-		log.Printf("Error: %v", err)
-		http.Error(w, "input contains non-ASCII characters", http.StatusBadRequest)
+		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
-	log.Println(data)
+
+	data := PageData{
+		Result: generate,
+		Text:   text,
+		Banner: banner,
+	}
 
 	if err := ts.Execute(w, data); err != nil {
 		log.Printf("Error: %v", err)
@@ -94,32 +83,12 @@ func ExportHandler(w http.ResponseWriter, r *http.Request) {
 	text := r.URL.Query().Get("text")
 	banner := r.URL.Query().Get("banner")
 
-	if text == "" {
-		log.Print("Empty Banner")
-		http.Error(w, "Input a string .", http.StatusBadRequest)
-		return
-	}
-
-	if banner == "" {
-		log.Print("Empty banner")
-		http.Error(w, "Select a banner", http.StatusBadRequest)
-		return
-	}
-
-	if banner != "standard" && banner != "shadow" && banner != "thinkertoy" {
-		log.Print("Empty banner")
-		http.Error(w, "Wrong banner", http.StatusBadRequest)
-		return
-	}
-
-	bannerPath := "banner/" + banner + ".txt"
-	log.Println(bannerPath)
-	generate, err := logic.Generate(text, bannerPath)
+	generate, err := prepareASCII(text, banner)
 	if err != nil {
-		log.Printf("Error: %v", err)
-		http.Error(w, "input contains non-ASCII characters", http.StatusBadRequest)
+		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
+
 	log.Println(generate)
 
 	w.Header().Set("Content-Type", "text/plain")
