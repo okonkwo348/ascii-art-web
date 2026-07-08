@@ -1,102 +1,62 @@
 # ASCII Art Web
 
-A web-based ASCII Art generator written in **Go** that transforms user input into ASCII art using different banner styles. The project progressively evolves from a simple web application into a fully styled and Dockerized application.
+A web-based ASCII Art generator built in Go that converts user input into ASCII art using multiple banner styles.
 
----
+This project started as the **ASCII Art Web** project and was progressively extended with responsive styling, Docker containerization, and file export functionality.
 
-# Overview
-
-This project is part of the **Learn2Earn** software engineering curriculum and demonstrates the development of a complete web application through multiple stages.
-
-The application allows users to:
-
-* Enter text through a web interface.
-* Select an ASCII art banner.
-* Generate ASCII art instantly.
-* View the generated output in the browser.
-* Run the application inside a Docker container.
-
----
-
-# Project Evolution
-
-This repository combines three Learn2Earn projects into a single application.
-
-## 1. ASCII Art Web
-
-Implemented:
-
-* HTTP server in Go
-* HTML templates
-* Form handling
-* ASCII art generation
-* Static file serving
-* Error handling
-
----
-
-## 2. Stylize
-
-Added:
-
-* Responsive user interface
-* CSS styling
-* Improved page layout
-* Better user experience
-
----
-
-## 3. Dockerize
-
-Added:
-
-* Docker support
-* Optimized Dockerfile
-* Docker layer caching
-* Multi-stage Docker build
-* Lightweight Alpine production image
+It demonstrates backend web development using only the Go standard library while following good software engineering practices such as separation of concerns, reusable business logic, and clean project organization.
 
 ---
 
 # Features
 
-* Generate ASCII art from user input.
-* Support multiple banner styles:
+## ASCII Art Generation
+
+* Convert text into ASCII art.
+* Supports multiple banner styles:
 
   * Standard
   * Shadow
   * Thinkertoy
-* Responsive web interface.
-* Styled user experience.
-* Dockerized deployment.
-* Multi-stage production build.
+* Handles multiline input.
+* Validates printable ASCII characters.
 
 ---
 
-# Project Structure
+## Web Interface
 
-```text
-.
-├── banner/
-│   ├── standard.txt
-│   ├── shadow.txt
-│   └── thinkertoy.txt
-│
-├── handlers/
-│
-├── logic/
-│
-├── static/
-│   └── css/
-│
-├── templates/
-│
-├── Dockerfile
-├── go.mod
-├── go.sum
-├── main.go
-└── README.md
-```
+* Responsive HTML/CSS interface.
+* Clean and user-friendly layout.
+* Error pages for:
+
+  * 400 Bad Request
+  * 404 Not Found
+  * 405 Method Not Allowed
+  * 500 Internal Server Error
+
+---
+
+## Export
+
+* Download generated ASCII art as a `.txt` file.
+* Uses proper HTTP response headers:
+
+  * `Content-Type`
+  * `Content-Disposition`
+  * `Content-Length`
+
+---
+
+## Docker Support
+
+The application can be built and executed inside Docker using a multi-stage build.
+
+Benefits include:
+
+* Small final image
+* Faster deployment
+* Consistent runtime environment
+* No Go installation required on the host machine
 
 ---
 
@@ -106,43 +66,106 @@ Added:
 * HTML5
 * CSS3
 * Docker
+* Go HTML Templates
+* HTTP
+* Standard Go Packages Only
 
 ---
 
-# Getting Started
+# Project Structure
 
-## Clone the Repository
+```text
+.
+├── banner/
+├── handler/
+├── logic/
+├── static/
+│   └── css/
+├── templates/
+├── Dockerfile
+├── go.mod
+├── go.sum
+├── main.go
+└── README.md
+```
+
+---
+
+# Architecture
+
+```text
+Browser
+    │
+HTTP Request
+    │
+    ▼
+Handlers
+    │
+    ▼
+Business Logic
+    │
+    ▼
+ASCII Generator
+    │
+    ▼
+HTTP Response
+```
+
+For file export:
+
+```text
+Browser
+    │
+GET /export
+    │
+    ▼
+ExportHandler
+    │
+prepareASCII()
+    │
+Generate ASCII
+    │
+Set HTTP Headers
+    │
+Write Response
+    │
+Browser downloads ascii-art.txt
+```
+
+---
+
+# Running Locally
+
+Clone the repository:
 
 ```bash
 git clone <repository-url>
 cd ascii-art-web
 ```
 
----
-
-## Run Locally
+Run the application:
 
 ```bash
 go run .
 ```
 
-Open your browser:
+Open:
 
-```text
+```
 http://localhost:8080
 ```
 
 ---
 
-# Run with Docker
+# Running with Docker
 
-## Build the Image
+Build the image:
 
 ```bash
 docker build -t ascii-art-web .
 ```
 
-## Start the Container
+Run the container:
 
 ```bash
 docker run -p 8080:8080 ascii-art-web
@@ -150,63 +173,51 @@ docker run -p 8080:8080 ascii-art-web
 
 Visit:
 
-```text
+```
 http://localhost:8080
 ```
 
 ---
 
-# Docker Architecture
+# Engineering Concepts Demonstrated
 
-The project uses a **multi-stage Docker build**.
+This project demonstrates:
 
-### Builder Stage
-
-Responsible for:
-
-* Downloading dependencies
-* Compiling the Go application
-* Producing the executable
-
-### Runtime Stage
-
-Uses a lightweight Alpine Linux image and contains only:
-
-* Application executable
-* Templates
-* Banner files
-* Static assets
-
-This significantly reduces the size of the production image.
+* HTTP servers
+* Request and response lifecycle
+* HTML templates
+* Static file serving
+* Form handling
+* Query parameters
+* HTTP headers
+* File downloads
+* Error handling
+* Separation of concerns
+* Reusable business logic
+* Docker multi-stage builds
 
 ---
 
-# Learning Outcomes
+# Lessons Learned
 
 Through this project I learned:
 
-* HTTP servers in Go
-* Routing and request handling
-* HTML templates
-* Static file serving
-* CSS styling
-* Responsive layouts
-* Docker fundamentals
-* Docker images and containers
-* Docker layer caching
-* Build time vs. runtime
-* Multi-stage Docker builds
-* Production image optimization
+* How web servers process requests.
+* How browsers interpret HTTP headers.
+* How to separate HTTP concerns from business logic.
+* How to design reusable helper functions.
+* How to containerize Go applications using Docker.
+* Why refactoring is an essential part of software development.
 
 ---
 
 # Future Improvements
 
-* Export generated ASCII art as downloadable files.
-* User authentication.
-* Session management.
-* Additional export formats.
-* Improved UI and accessibility.
+* Export in additional formats (PDF, PNG).
+* Dark mode.
+* Search history.
+* Copy ASCII art to clipboard.
+* Additional banner styles.
 
 ---
 
@@ -214,6 +225,6 @@ Through this project I learned:
 
 **Emmy**
 
-Software Engineering Apprentice
+Backend Developer
 
-Learn2Earn (01 Edu)
+Built as part of the Learn2Earn (01 Edu) curriculum.
